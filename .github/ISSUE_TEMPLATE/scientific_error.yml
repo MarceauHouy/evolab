@@ -1,0 +1,34 @@
+name: Scientific error
+description: A model, theoretical prediction, statistic or text that is wrong or misleading.
+labels: [science]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you: scientific correctness is the first priority of this project. Please be as specific as possible;
+        a reference or a small calculation is the most useful evidence.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Model, experiment, analysis or documentation page.
+      placeholder: "wf_locus theory: mutation–selection equilibrium; or docs/MODELS.md § Moran"
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What EvoLab says or does
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What you believe is correct, and why
+      description: Equation, reference (author, year, page/equation number), or a calculation.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Protocol or run file that shows it (optional)

@@ -1,0 +1,70 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Disruptive selection",
+  "description": "",
+  "library_id": "11-disruptive-selection",
+  "model": {
+    "id": "quantitative",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 500,
+    "loci": 50,
+    "VG0": 1.0,
+    "VE": 1.0,
+    "selection": "disruptive",
+    "theta": 0.0,
+    "omega": 1.0,
+    "disruptive_c": 0.8
+  },
+  "groups": [
+    {
+      "id": "none",
+      "label": "No selection",
+      "role": "control",
+      "overrides": {
+        "selection": "none"
+      }
+    },
+    {
+      "id": "disruptive",
+      "label": "Disruptive (c = 0.8, ω = 1)",
+      "role": "experimental",
+      "overrides": {}
+    }
+  ],
+  "replicates": 10,
+  "generations": 100,
+  "seed": 1011,
+  "interventions": [],
+  "guide": {
+    "objective": "Observe the effect of selection against intermediate phenotypes.",
+    "question": "Does favouring both extremes increase variation, and is the population mean stable?",
+    "initial_conditions": "Mean at θ = 0; fitness 1 − c·exp(−(z−θ)²/(2ω²)).",
+    "independent_variables": [
+      "Presence of disruptive selection"
+    ],
+    "dependent_variables": [
+      "Phenotypic and additive variance",
+      "Quadratic selection gradient γ",
+      "Phenotype distribution"
+    ],
+    "assumptions": [
+      "Individual-based model; additive, unlinked loci; normally distributed environmental effects.",
+      "Constant population size (fixed demography)."
+    ],
+    "expected": "The quadratic gradient γ is expected to be positive. Disruptive selection builds positive associations among + alleles, which transiently raises V_A (the reverse of the Bulmer effect). The mean at θ is an unstable point: once it drifts to one side, selection pushes it further. In a single randomly mating population with additive loci this does not produce two separate species.",
+    "observations": [
+      "Compare V_A with the control.",
+      "Look at the phenotype distribution at several generations."
+    ],
+    "level": "advanced",
+    "suggested_plots": [
+      "V_A",
+      "gamma",
+      "z_mean",
+      "phenotypes"
+    ]
+  }
+}

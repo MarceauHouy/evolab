@@ -1,0 +1,67 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Natural selection on a dominant advantageous allele",
+  "description": "",
+  "library_id": "03-selection-dominant",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 1000,
+    "p0": [
+      0.01,
+      0.99
+    ],
+    "s": 0.05,
+    "h": 1.0
+  },
+  "groups": [
+    {
+      "id": "neutral",
+      "label": "Neutral (s = 0)",
+      "role": "control",
+      "overrides": {
+        "s": 0.0
+      }
+    },
+    {
+      "id": "dominant",
+      "label": "Dominant A1 (s = 0.05, h = 1)",
+      "role": "experimental",
+      "overrides": {}
+    }
+  ],
+  "replicates": 10,
+  "generations": 400,
+  "seed": 1003,
+  "interventions": [],
+  "guide": {
+    "objective": "Follow the spread of an advantageous allele whose effect is dominant.",
+    "question": "How does dominance shape the trajectory of an advantageous allele as it becomes common?",
+    "initial_conditions": "A1 at 1 % in 1000 individuals; fitness 1+s for A1A1 and A1A2, 1 for A2A2.",
+    "independent_variables": [
+      "Selection coefficient s (with h = 1)"
+    ],
+    "dependent_variables": [
+      "Frequency of A1",
+      "Mean fitness"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "Viability/fertility selection on genotypes; no mutation."
+    ],
+    "expected": "A dominant allele is visible to selection in heterozygotes, so it increases quickly while rare. As A1 becomes common, the remaining A2 alleles are mostly hidden in heterozygotes, which have the same fitness as A1A1, so the last A2 copies are removed slowly (Δq ≈ −sq² when q is small). The deterministic curve shows the infinite-population expectation; a rare allele can still be lost by drift early on.",
+    "observations": [
+      "Compare the speed of increase at low and at high frequency of A1.",
+      "Note replicates where A1 was lost while rare."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "p",
+      "w_mean"
+    ]
+  }
+}

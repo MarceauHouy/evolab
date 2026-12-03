@@ -1,0 +1,68 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Evolution of a quantitative trait: the breeder's equation",
+  "description": "",
+  "library_id": "12-quantitative-trait",
+  "model": {
+    "id": "quantitative",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 500,
+    "loci": 40,
+    "VG0": 1.0,
+    "VE": 1.0,
+    "selection": "truncation",
+    "truncation_fraction": 0.2
+  },
+  "groups": [
+    {
+      "id": "h2_05",
+      "label": "Heritability 0.5 (V_E = 1)",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "h2_025",
+      "label": "Heritability 0.25 (V_E = 3)",
+      "role": "experimental",
+      "overrides": {
+        "VE": 3.0
+      }
+    }
+  ],
+  "replicates": 10,
+  "generations": 30,
+  "seed": 1012,
+  "interventions": [],
+  "guide": {
+    "objective": "Test the breeder's equation R = h²S in an artificial selection experiment.",
+    "question": "Does heritability predict how much the mean responds to truncation selection?",
+    "initial_conditions": "Only the top 20 % of phenotypes reproduce each generation; V_A = 1 in both groups.",
+    "independent_variables": [
+      "Heritability (through V_E)"
+    ],
+    "dependent_variables": [
+      "Mean phenotype",
+      "Selection differential S",
+      "Response R",
+      "Realised heritability"
+    ],
+    "assumptions": [
+      "Individual-based model; additive, unlinked loci; normally distributed environmental effects.",
+      "Constant population size (fixed demography)."
+    ],
+    "expected": "With 20 % selected, the selection intensity is i ≈ 1.40, so the first-generation response is expected to be h²iσ_P ≈ 0.99 (h² = 0.5) and ≈ 0.70 (h² = 0.25). The cumulative response divided by the cumulative selection differential (realised heritability) estimates h². Over generations V_A and h² decline (Bulmer effect, fixation), and the response slows towards a plateau.",
+    "observations": [
+      "Use Analysis ▸ Breeder's equation to compare R with h²S and with cov(w, A).",
+      "Compute realised heritability for each group."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "z_mean",
+      "h2",
+      "S"
+    ]
+  }
+}

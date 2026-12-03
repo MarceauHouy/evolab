@@ -1,0 +1,78 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Founder effect",
+  "description": "",
+  "library_id": "06-founder-effect",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 500,
+    "alleles": 4,
+    "p0": [
+      0.4,
+      0.3,
+      0.2,
+      0.1
+    ]
+  },
+  "groups": [
+    {
+      "id": "source",
+      "label": "No founder event (N = 500)",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "f50",
+      "label": "50 founders",
+      "role": "experimental",
+      "overrides": {
+        "founders": 50
+      }
+    },
+    {
+      "id": "f5",
+      "label": "5 founders",
+      "role": "experimental",
+      "overrides": {
+        "founders": 5
+      }
+    }
+  ],
+  "replicates": 20,
+  "generations": 50,
+  "seed": 1006,
+  "interventions": [],
+  "guide": {
+    "objective": "Measure the genetic consequences of founding a population with few individuals.",
+    "question": "How many founders are needed to carry most of the source population's genetic variation?",
+    "initial_conditions": "Source population with four alleles at frequencies 0.4, 0.3, 0.2, 0.1. Founders are drawn at random; the new population then has 500 individuals.",
+    "independent_variables": [
+      "Number of founders"
+    ],
+    "dependent_variables": [
+      "Number of alleles present",
+      "Expected heterozygosity",
+      "Allele frequencies"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "Neutral alleles, no mutation."
+    ],
+    "expected": "A sample of n founders retains each allele of frequency x with probability 1 − (1 − x)²ⁿ, so rare alleles are often missing when n is small (for n = 5 the 10 % allele is absent with probability ≈ 0.35). Expected heterozygosity of the founders is H(1 − 1/(2n)). Founding also shifts allele frequencies at random away from the source values.",
+    "observations": [
+      "Compare the number of alleles at generation 0 between groups.",
+      "Compare the allele frequencies of the founders with the source frequencies."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "n_alleles",
+      "H_exp",
+      "p"
+    ]
+  }
+}

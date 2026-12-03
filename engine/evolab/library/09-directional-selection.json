@@ -1,0 +1,68 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Directional selection on a quantitative trait",
+  "description": "",
+  "library_id": "09-directional-selection",
+  "model": {
+    "id": "quantitative",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 500,
+    "loci": 50,
+    "VG0": 1.0,
+    "VE": 1.0,
+    "selection": "directional",
+    "beta": 0.3
+  },
+  "groups": [
+    {
+      "id": "none",
+      "label": "No selection",
+      "role": "control",
+      "overrides": {
+        "selection": "none"
+      }
+    },
+    {
+      "id": "directional",
+      "label": "Directional (β = 0.3)",
+      "role": "experimental",
+      "overrides": {}
+    }
+  ],
+  "replicates": 10,
+  "generations": 60,
+  "seed": 1009,
+  "interventions": [],
+  "guide": {
+    "objective": "Follow the response of a polygenic trait to selection favouring larger values.",
+    "question": "How fast does the mean phenotype change under directional selection, and what limits the response?",
+    "initial_conditions": "500 individuals, 50 loci, V_A = V_E = 1 (h² = 0.5); fitness W = exp(βz).",
+    "independent_variables": [
+      "Selection strength β"
+    ],
+    "dependent_variables": [
+      "Mean phenotype",
+      "Additive variance",
+      "Selection differential",
+      "h²S and the observed response"
+    ],
+    "assumptions": [
+      "Individual-based model; additive, unlinked loci; normally distributed environmental effects.",
+      "Constant population size (fixed demography)."
+    ],
+    "expected": "For W = exp(βz) and a normal phenotype the selection differential is S = βV_P and the expected response is R = V_Aβ ≈ 0.3 per generation at the start. The response slows as alleles approach fixation and V_A declines. The mean phenotype cannot exceed the value reached when all + alleles are fixed (see theory panel).",
+    "observations": [
+      "Compare the observed response with h²S each generation (Analysis ▸ Breeder's equation).",
+      "Follow V_A in both groups."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "z_mean",
+      "V_A",
+      "S"
+    ]
+  }
+}

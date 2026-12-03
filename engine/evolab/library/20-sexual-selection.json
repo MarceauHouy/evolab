@@ -1,0 +1,74 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Sexual selection by female choice (Fisherian process)",
+  "description": "",
+  "library_id": "20-sexual-selection",
+  "model": {
+    "id": "sexual_selection",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 5000,
+    "t0": 0.2,
+    "p0": 0.1,
+    "s": 0.2,
+    "a": 3.0,
+    "r": 0.5
+  },
+  "groups": [
+    {
+      "id": "p010",
+      "label": "Preference P2 at 10 %",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "p025",
+      "label": "Preference P2 at 25 %",
+      "role": "experimental",
+      "overrides": {
+        "p0": 0.25
+      }
+    },
+    {
+      "id": "p050",
+      "label": "Preference P2 at 50 %",
+      "role": "experimental",
+      "overrides": {
+        "p0": 0.5
+      }
+    }
+  ],
+  "replicates": 5,
+  "generations": 300,
+  "seed": 1020,
+  "interventions": [],
+  "guide": {
+    "objective": "See how female preferences can maintain a costly male ornament.",
+    "question": "Can an ornament that reduces male survival spread? What role does the frequency of the preference play?",
+    "initial_conditions": "Ornament allele T2 at 20 %; preference allele P2 at 10, 25 or 50 %; T2 males survive with probability 0.8; P2 females are 3 times more likely to choose a T2 male.",
+    "independent_variables": [
+      "Initial frequency of the preference"
+    ],
+    "dependent_variables": [
+      "Ornament frequency t",
+      "Preference frequency p",
+      "Linkage disequilibrium D(T, P)"
+    ],
+    "assumptions": [
+      "Kirkpatrick's (1982) haploid two-locus model; no direct cost of choice; unlinked loci."
+    ],
+    "expected": "Kirkpatrick's model predicts a line of equilibria: below p ≈ 0.125 the ornament is lost, above p ≈ 0.3 it fixes, and in between it settles at an intermediate frequency on the line. Mate choice creates a positive association (D > 0) between ornament and preference, so the preference changes indirectly when the ornament is selected. Drift moves populations along the line.",
+    "observations": [
+      "Plot t against p (phase plot) with the line of equilibria.",
+      "Follow D over time."
+    ],
+    "level": "advanced",
+    "suggested_plots": [
+      "t",
+      "p",
+      "D"
+    ]
+  }
+}

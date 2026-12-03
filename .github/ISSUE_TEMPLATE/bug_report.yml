@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work as described (crash, wrong display, file that will not open).
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Attach the protocol (.evolab-protocol.json) or run file (.evolab-run.json) if possible.
+      placeholder: "1. Open library experiment 02\n2. Set replicates to 500\n3. Press Run"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EvoLab version (Help › About)
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows, macOS, Linux, Web build in a browser]
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console messages
+      description: Copy any red lines from the Console panel (Ctrl+J).
+      render: text

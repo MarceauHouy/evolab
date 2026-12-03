@@ -1,0 +1,73 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Recombination and the decay of linkage disequilibrium",
+  "description": "",
+  "library_id": "18-linkage-disequilibrium",
+  "model": {
+    "id": "multilocus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 2000,
+    "loci": 2,
+    "r": 0.05,
+    "p0": 0.5,
+    "initial_ld": "coupling",
+    "selected_locus": 0
+  },
+  "groups": [
+    {
+      "id": "r005",
+      "label": "r = 0.05",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "r02",
+      "label": "r = 0.2",
+      "role": "experimental",
+      "overrides": {
+        "r": 0.2
+      }
+    },
+    {
+      "id": "r05",
+      "label": "r = 0.5 (unlinked)",
+      "role": "experimental",
+      "overrides": {
+        "r": 0.5
+      }
+    }
+  ],
+  "replicates": 5,
+  "generations": 40,
+  "seed": 1018,
+  "interventions": [],
+  "guide": {
+    "objective": "Measure how recombination breaks down associations between loci.",
+    "question": "How fast does linkage disequilibrium disappear, and how does this depend on the distance between loci?",
+    "initial_conditions": "Every chromosome carries either 1–1 or 0–0 (maximal disequilibrium D = 0.25).",
+    "independent_variables": [
+      "Recombination fraction r"
+    ],
+    "dependent_variables": [
+      "Linkage disequilibrium D",
+      "r²"
+    ],
+    "assumptions": [
+      "Neutral loci; large population (drift small).",
+      "No crossover interference."
+    ],
+    "expected": "D is expected to decay geometrically, D_t = D₀(1 − r)ᵗ (Robbins 1918): halving each generation for unlinked loci, much more slowly for tightly linked loci. Allele frequencies do not change.",
+    "observations": [
+      "Compare D with the theoretical curve in each group.",
+      "Plot ln D against generation and estimate the slope."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "D_adj",
+      "r2_adj"
+    ]
+  }
+}

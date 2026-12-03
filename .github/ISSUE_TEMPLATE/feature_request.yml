@@ -1,0 +1,20 @@
+name: Feature or experiment request
+description: A new model, analysis, experiment for the library, or interface improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do that you cannot do now?
+      description: Describe the teaching or research situation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: For a model or analysis, include the equations or references it should follow.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

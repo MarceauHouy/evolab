@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+# Node / build
+node_modules/
+app/dist/
+app/public/pyodide/
+app/public/engine/
+# Rust / Tauri
+app/src-tauri/target/
+app/src-tauri/gen/schemas/
+# container build caches
+.cache/
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+# session handoff backups
+.relais/

@@ -1,0 +1,67 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Clines along an environmental gradient",
+  "description": "",
+  "library_id": "21-cline",
+  "model": {
+    "id": "spatial",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "width": 40,
+    "height": 4,
+    "K": 100,
+    "R0": 2.0,
+    "m": 0.4,
+    "gradient": "step",
+    "s_max": 0.02,
+    "p0": 0.5
+  },
+  "groups": [
+    {
+      "id": "weak",
+      "label": "Weak selection (s = 0.02)",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "strong",
+      "label": "Strong selection (s = 0.08)",
+      "role": "experimental",
+      "overrides": {
+        "s_max": 0.08
+      }
+    }
+  ],
+  "replicates": 4,
+  "generations": 400,
+  "seed": 1021,
+  "interventions": [],
+  "guide": {
+    "objective": "Observe local adaptation in a landscape where selection changes abruptly in space.",
+    "question": "How do dispersal and local selection together shape the geographic pattern of allele frequencies?",
+    "initial_conditions": "A strip of 40 × 4 cells; A1 is favoured on the right half and disfavoured on the left half.",
+    "independent_variables": [
+      "Strength of local selection"
+    ],
+    "dependent_variables": [
+      "Cline (frequency of A1 by column)",
+      "Mean fitness",
+      "Differentiation"
+    ],
+    "assumptions": [
+      "Stepping-stone dispersal to 4 neighbours; local Beverton–Holt growth; random mating within cells."
+    ],
+    "expected": "A cline forms with its centre at the habitat boundary. Its width is set by the balance of dispersal and selection; the diffusion approximation predicts a width of σ√(6/s) ≈ 7.7 cells for s = 0.02 and ≈ 3.9 cells for s = 0.08 (Haldane 1948; Slatkin 1973), so stronger selection gives a steeper cline.",
+    "observations": [
+      "Compare the cline profile with the deterministic lattice.",
+      "Estimate the width as 1/(maximum slope) of the profile."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "cline",
+      "p_map"
+    ]
+  }
+}

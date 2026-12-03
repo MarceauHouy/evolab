@@ -1,0 +1,77 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Competition between two populations",
+  "description": "",
+  "library_id": "14-competition",
+  "model": {
+    "id": "competition",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N1_0": 20,
+    "N2_0": 20,
+    "lambda1": 2.0,
+    "lambda2": 2.0,
+    "a11": 0.002,
+    "a22": 0.002,
+    "a12": 0.001,
+    "a21": 0.001
+  },
+  "groups": [
+    {
+      "id": "coexist",
+      "label": "Weak interspecific competition",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "exclusion",
+      "label": "Population 1 is the stronger competitor",
+      "role": "experimental",
+      "overrides": {
+        "a21": 0.003
+      }
+    },
+    {
+      "id": "priority",
+      "label": "Strong mutual competition",
+      "role": "experimental",
+      "overrides": {
+        "a12": 0.003,
+        "a21": 0.003
+      }
+    }
+  ],
+  "replicates": 20,
+  "generations": 150,
+  "seed": 1014,
+  "interventions": [],
+  "guide": {
+    "objective": "Explore how intra- and interspecific competition decide coexistence or exclusion.",
+    "question": "Under which conditions can two populations sharing resources coexist?",
+    "initial_conditions": "Both populations start with 20 individuals and have the same growth factor and the same self-limitation.",
+    "independent_variables": [
+      "Interspecific competition coefficients α₁₂, α₂₁"
+    ],
+    "dependent_variables": [
+      "Population sizes",
+      "Relative frequency of population 1",
+      "Extinctions"
+    ],
+    "assumptions": [
+      "Leslie–Gower model with Poisson demographic noise; no evolution within populations."
+    ],
+    "expected": "When each population limits itself more than it limits the other, both can invade and they coexist. When only population 1 can invade, it excludes population 2. When interspecific competition is strong in both directions, the outcome depends on which population becomes more abundant first (priority effect); with equal starting sizes, chance decides. The theory panel gives the invasion criteria.",
+    "observations": [
+      "Count replicates in which each population went extinct.",
+      "Compare the final frequencies of population 1 among replicates in the 'strong mutual competition' group."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "N1",
+      "N2",
+      "freq1"
+    ]
+  }
+}

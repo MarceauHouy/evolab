@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evolab"
+version = "0.1.0"
+description = "Scientific engine of EvoLab, an open-source experimental evolution laboratory"
+readme = "../README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# Pinned ranges match the Pyodide distribution bundled in the desktop app (Pyodide 314.0.8).
+dependencies = ["numpy>=2.0,<3", "scipy>=1.13", "pydantic>=2.7,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+evolab = "evolab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["evolab*"]
+
+[tool.setuptools.package-data]
+evolab = ["library/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: Monte Carlo validation tests (minutes)"]

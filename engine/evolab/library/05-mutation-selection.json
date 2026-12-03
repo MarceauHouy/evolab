@@ -1,0 +1,66 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Mutation–selection equilibrium",
+  "description": "",
+  "library_id": "05-mutation-selection",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 50000,
+    "p0": [
+      0.0,
+      1.0
+    ],
+    "s": -0.1,
+    "h": 0.0,
+    "v": 0.0001
+  },
+  "groups": [
+    {
+      "id": "recessive",
+      "label": "Deleterious recessive (h = 0)",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "additive",
+      "label": "Deleterious additive (h = 0.5)",
+      "role": "experimental",
+      "overrides": {
+        "h": 0.5
+      }
+    }
+  ],
+  "replicates": 5,
+  "generations": 1500,
+  "seed": 1005,
+  "interventions": [],
+  "guide": {
+    "objective": "Find the frequency at which recurrent mutation and purifying selection balance.",
+    "question": "At what frequency does a deleterious allele persist when mutation keeps creating it?",
+    "initial_conditions": "A large population (N = 50 000) initially without A1; mutation A2 → A1 at v = 10⁻⁴ per gene per generation; A1A1 fitness 1 − 0.1.",
+    "independent_variables": [
+      "Dominance of the deleterious allele"
+    ],
+    "dependent_variables": [
+      "Frequency of A1"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "No back mutation (u = 0)."
+    ],
+    "expected": "The frequency rises and levels off near the mutation–selection balance: q̂ ≈ √(v/|s|) ≈ 0.032 for a recessive allele and q̂ ≈ v/(h|s|) = 0.002 for an additive one (Haldane 1927). The exact deterministic equilibrium is shown in the theory panel; drift causes fluctuations around it.",
+    "observations": [
+      "Compare the plateau of each group with the theoretical values.",
+      "Explain why recessive deleterious alleles reach higher frequencies."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "p"
+    ]
+  }
+}

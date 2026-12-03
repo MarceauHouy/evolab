@@ -1,0 +1,79 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Population bottleneck",
+  "description": "",
+  "library_id": "07-bottleneck",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 1000,
+    "alleles": 4,
+    "p0": [
+      0.55,
+      0.25,
+      0.15,
+      0.05
+    ]
+  },
+  "groups": [
+    {
+      "id": "control",
+      "label": "No bottleneck",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "bottleneck",
+      "label": "Bottleneck: N = 10 for 5 generations",
+      "role": "experimental",
+      "overrides": {
+        "size_schedule": [
+          {
+            "generation": 20,
+            "N": 10
+          },
+          {
+            "generation": 25,
+            "N": 1000
+          }
+        ]
+      }
+    }
+  ],
+  "replicates": 20,
+  "generations": 100,
+  "seed": 1007,
+  "interventions": [],
+  "guide": {
+    "objective": "Observe how a temporary reduction in size affects allelic richness and heterozygosity.",
+    "question": "Does a short bottleneck reduce heterozygosity and the number of alleles to the same extent?",
+    "initial_conditions": "1000 individuals with four alleles; in the experimental group the population falls to 10 individuals in generations 20–24 and then recovers to 1000.",
+    "independent_variables": [
+      "Bottleneck (population size history)"
+    ],
+    "dependent_variables": [
+      "Number of alleles present",
+      "Expected heterozygosity",
+      "Population size"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "Neutral alleles, no mutation."
+    ],
+    "expected": "During the bottleneck expected heterozygosity is multiplied by (1 − 1/20)⁵ ≈ 0.77, a moderate loss, whereas rare alleles are frequently lost. After recovery heterozygosity declines again only slowly, and lost alleles cannot return without mutation (Nei, Maruyama & Chakraborty 1975).",
+    "observations": [
+      "Compare the proportional loss of heterozygosity and of alleles.",
+      "Check the harmonic-mean effective size in the theory panel."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "n_alleles",
+      "H_exp",
+      "N"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Moran process versus Wright–Fisher reproduction",
+  "description": "",
+  "library_id": "17-moran-vs-wright-fisher",
+  "model": {
+    "id": "moran",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 100,
+    "p0": 0.5,
+    "scheme": "moran"
+  },
+  "groups": [
+    {
+      "id": "wf",
+      "label": "Wright–Fisher",
+      "role": "control",
+      "overrides": {
+        "scheme": "wright_fisher"
+      }
+    },
+    {
+      "id": "moran",
+      "label": "Moran process",
+      "role": "experimental",
+      "overrides": {}
+    }
+  ],
+  "replicates": 30,
+  "generations": 300,
+  "seed": 1017,
+  "interventions": [],
+  "guide": {
+    "objective": "Compare two standard models of reproduction in a finite population.",
+    "question": "Does drift proceed at the same speed with overlapping generations (Moran) as with discrete generations (Wright–Fisher)?",
+    "initial_conditions": "100 haploid individuals, two neutral alleles at equal frequency.",
+    "independent_variables": [
+      "Reproduction scheme"
+    ],
+    "dependent_variables": [
+      "Frequency of A",
+      "Heterozygosity"
+    ],
+    "assumptions": [
+      "Neutral, haploid, constant size; a Moran 'generation' is N birth–death events."
+    ],
+    "expected": "Per generation, the Moran process loses heterozygosity about twice as fast as Wright–Fisher (E[H] ≈ H₀e^{−2t/N} versus H₀(1 − 1/N)ᵗ): its effective size is N/2. Both theoretical curves are exact expectations shown in the theory panel.",
+    "observations": [
+      "Compare mean heterozygosity of the two groups with the theory.",
+      "Estimate N_e with Analysis ▸ Effective size."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "H",
+      "p"
+    ]
+  }
+}

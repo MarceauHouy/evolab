@@ -1,0 +1,69 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Stabilizing selection",
+  "description": "",
+  "library_id": "10-stabilizing-selection",
+  "model": {
+    "id": "quantitative",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 500,
+    "loci": 50,
+    "VG0": 1.0,
+    "VE": 1.0,
+    "selection": "stabilizing",
+    "theta": 0.0,
+    "omega": 1.0
+  },
+  "groups": [
+    {
+      "id": "none",
+      "label": "No selection",
+      "role": "control",
+      "overrides": {
+        "selection": "none"
+      }
+    },
+    {
+      "id": "stabilizing",
+      "label": "Stabilizing (ω = 1)",
+      "role": "experimental",
+      "overrides": {}
+    }
+  ],
+  "replicates": 10,
+  "generations": 100,
+  "seed": 1010,
+  "interventions": [],
+  "guide": {
+    "objective": "Observe the effect of selection against extreme phenotypes.",
+    "question": "What happens to the mean and to the variance of a trait when intermediate phenotypes are favoured?",
+    "initial_conditions": "Population mean already at the optimum θ = 0; Gaussian fitness of width ω = 1.",
+    "independent_variables": [
+      "Presence of stabilizing selection"
+    ],
+    "dependent_variables": [
+      "Mean phenotype",
+      "Phenotypic and additive variance",
+      "Quadratic selection gradient γ"
+    ],
+    "assumptions": [
+      "Individual-based model; additive, unlinked loci; normally distributed environmental effects.",
+      "Constant population size (fixed demography)."
+    ],
+    "expected": "The mean stays near θ. The variance decreases faster than under drift alone: selection first creates negative linkage disequilibrium among loci (Bulmer effect), then removes alleles. The quadratic gradient γ is expected to be negative.",
+    "observations": [
+      "Compare V_A with the drift-only expectation shown for the control.",
+      "Inspect γ over time."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "V_A",
+      "V_P",
+      "gamma",
+      "z_mean"
+    ]
+  }
+}

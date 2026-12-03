@@ -1,0 +1,71 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Hardy–Weinberg equilibrium after one generation of random mating",
+  "description": "",
+  "library_id": "01-hardy-weinberg",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 1000,
+    "p0": [
+      0.3,
+      0.7
+    ],
+    "F_init": 1.0
+  },
+  "groups": [
+    {
+      "id": "random",
+      "label": "Random mating",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "inbred",
+      "label": "Inbreeding (F = 0.5)",
+      "role": "experimental",
+      "overrides": {
+        "F_mating": 0.5
+      }
+    }
+  ],
+  "replicates": 10,
+  "generations": 20,
+  "seed": 1001,
+  "interventions": [],
+  "guide": {
+    "objective": "See how genotype frequencies relate to allele frequencies under random and non-random mating.",
+    "question": "If a population starts with no heterozygotes, how quickly do Hardy–Weinberg proportions appear, and what does inbreeding change?",
+    "initial_conditions": "1000 individuals: 30 % A1A1, 70 % A2A2, no heterozygotes (F₀ = 1). Allele frequency of A1 = 0.3.",
+    "independent_variables": [
+      "Mating system (fixation index F)"
+    ],
+    "dependent_variables": [
+      "Genotype frequencies",
+      "Observed and expected heterozygosity",
+      "F_IS",
+      "HWE test P-value"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "No selection, mutation or migration."
+    ],
+    "expected": "Random mating: from generation 1 the genotype frequencies are expected to be p², 2pq, q² = 0.09, 0.42, 0.49 (up to sampling noise), and the allele frequencies do not change except by drift. Under Hardy–Weinberg, about 5 % of generations give a test P-value below 0.05 by chance alone. With F = 0.5 the expected heterozygosity of zygotes is (1 − F)·2pq ≈ 0.21 every generation, so F_IS stays near 0.5.",
+    "observations": [
+      "Compare observed heterozygosity at generation 0 and 1.",
+      "Count the generations with P < 0.05 in the random-mating group.",
+      "Check whether the allele frequency of A1 changes when the genotype frequencies change."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "geno",
+      "H_obs",
+      "F_IS",
+      "hwe_p"
+    ]
+  }
+}

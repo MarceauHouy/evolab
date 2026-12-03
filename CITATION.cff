@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "EvoLab: an open-source laboratory for experimental evolution"
+message: "If you use EvoLab in teaching material or research, please cite it as below, and archive the run files (.evolab-run.json) that underlie your results."
+type: software
+authors:
+  - name: "EvoLab contributors"
+version: 0.1.0
+date-released: 2026-12-03
+license: MIT
+keywords:
+  - population genetics
+  - experimental evolution
+  - Wright-Fisher
+  - quantitative genetics
+  - education

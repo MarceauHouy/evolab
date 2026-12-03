@@ -1,0 +1,90 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Environmental change, adaptation and extinction",
+  "description": "",
+  "library_id": "13-environmental-change",
+  "model": {
+    "id": "quantitative",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 500,
+    "demography": "regulated",
+    "R0": 1.5,
+    "K": 500,
+    "loci": 200,
+    "VG0": 0.4,
+    "VE": 0.6,
+    "selection": "stabilizing",
+    "theta": 0.0,
+    "omega": 3.0,
+    "theta_rate": 0.0
+  },
+  "groups": [
+    {
+      "id": "stable",
+      "label": "Stable environment",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "k005",
+      "label": "Optimum moves 0.05 per generation",
+      "role": "experimental",
+      "overrides": {
+        "theta_rate": 0.05
+      }
+    },
+    {
+      "id": "k01",
+      "label": "Optimum moves 0.10 per generation",
+      "role": "experimental",
+      "overrides": {
+        "theta_rate": 0.1
+      }
+    },
+    {
+      "id": "k02",
+      "label": "Optimum moves 0.20 per generation",
+      "role": "experimental",
+      "overrides": {
+        "theta_rate": 0.2
+      }
+    }
+  ],
+  "replicates": 10,
+  "generations": 150,
+  "seed": 1013,
+  "interventions": [],
+  "guide": {
+    "objective": "See whether a population can track a continuously changing environment.",
+    "question": "Is there a maximum rate of environmental change beyond which adaptation fails and the population goes extinct?",
+    "initial_conditions": "Population at carrying capacity, well adapted (z̄ = θ = 0); then the optimum θ moves at a constant rate.",
+    "independent_variables": [
+      "Rate of change of the optimum"
+    ],
+    "dependent_variables": [
+      "Population size",
+      "Mean phenotype and lag behind θ",
+      "Additive variance",
+      "Extinction"
+    ],
+    "assumptions": [
+      "Individual-based model with density-dependent growth; absolute fitness depends on the distance to θ.",
+      "Additive unlinked loci; no mutation, so the trait cannot exceed the value reached when all + alleles are fixed."
+    ],
+    "expected": "The mean phenotype lags behind the moving optimum. The infinite-population theory predicts persistence when the rate is below a critical value k_c (shown in the theory panel, ≈ 0.11 for these parameters) and decline when it is above. Finite populations, loss of V_A and the limit of the standing variation make extinction more likely than the theory predicts.",
+    "observations": [
+      "Compare population size trajectories between groups.",
+      "Measure the lag θ − z̄ late in the run."
+    ],
+    "level": "advanced",
+    "suggested_plots": [
+      "N",
+      "z_mean",
+      "theta",
+      "V_A"
+    ]
+  }
+}

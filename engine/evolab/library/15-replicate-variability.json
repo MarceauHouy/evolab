@@ -1,0 +1,57 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Replicate experiments and stochastic variability",
+  "description": "",
+  "library_id": "15-replicate-variability",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 100,
+    "p0": [
+      0.5,
+      0.5
+    ]
+  },
+  "groups": [
+    {
+      "id": "replicates",
+      "label": "Neutral, N = 100",
+      "role": "control",
+      "overrides": {}
+    }
+  ],
+  "replicates": 50,
+  "generations": 200,
+  "seed": 1015,
+  "interventions": [],
+  "guide": {
+    "objective": "Quantify the variability among replicate populations with identical starting conditions.",
+    "question": "Why do identical experiments give different results, and how many replicates are needed to estimate an average?",
+    "initial_conditions": "50 replicate populations of 100 individuals, identical except for their random seed stream.",
+    "independent_variables": [
+      "None (replication only)"
+    ],
+    "dependent_variables": [
+      "Distribution of p among replicates",
+      "Mean and confidence interval of p"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "Neutral alleles; each replicate has an independent, recorded random-number stream."
+    ],
+    "expected": "The mean of p over replicates stays close to 0.5, while individual trajectories spread out: the variance among replicates is expected to be p₀q₀[1 − (1 − 1/(2N))ᵗ] ≈ 0.16 at generation 200. The confidence interval of the mean narrows roughly as 1/√(number of replicates).",
+    "observations": [
+      "In Analysis, summarise p at generations 20, 100 and 200.",
+      "Compare the observed variance with the theoretical variance curve."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "p",
+      "H_exp"
+    ]
+  }
+}

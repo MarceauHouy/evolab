@@ -1,0 +1,61 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Range expansion and gene surfing",
+  "description": "",
+  "library_id": "22-range-expansion",
+  "model": {
+    "id": "spatial",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "width": 60,
+    "height": 20,
+    "K": 30,
+    "R0": 2.0,
+    "m": 0.3,
+    "initial_range": "left_edge",
+    "p0": 0.5
+  },
+  "groups": [
+    {
+      "id": "expansion",
+      "label": "Expansion from the left edge",
+      "role": "control",
+      "overrides": {}
+    }
+  ],
+  "replicates": 3,
+  "generations": 200,
+  "seed": 1022,
+  "interventions": [],
+  "guide": {
+    "objective": "Watch a population colonise an empty landscape and follow neutral genetic diversity during the expansion.",
+    "question": "What happens to neutral genetic variation at the front of an expanding population?",
+    "initial_conditions": "Only the leftmost column is occupied at first; two neutral alleles at equal frequency.",
+    "independent_variables": [
+      "None (descriptive experiment)"
+    ],
+    "dependent_variables": [
+      "Range front",
+      "Density map",
+      "Allele frequency map",
+      "G_ST"
+    ],
+    "assumptions": [
+      "Neutral alleles; stepping-stone dispersal; local density regulation."
+    ],
+    "expected": "The front advances at a roughly constant speed; the Fisher–KPP approximation gives about √(2 ln R₀ · σ²) ≈ 0.46 cells per generation. Small numbers of individuals at the front cause strong drift: alleles can 'surf' to high frequency and form sectors in the allele map, and differentiation among cells rises (Edmonds, Lillie & Cavalli-Sforza 2004).",
+    "observations": [
+      "Measure the front speed from the 'Range front' series.",
+      "Look at the allele frequency map at several generations."
+    ],
+    "level": "advanced",
+    "suggested_plots": [
+      "front",
+      "p_map",
+      "density_map",
+      "G_ST"
+    ]
+  }
+}

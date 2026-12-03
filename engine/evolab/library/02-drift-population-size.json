@@ -1,0 +1,75 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Genetic drift in small and large populations",
+  "description": "",
+  "library_id": "02-drift-population-size",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 250,
+    "p0": [
+      0.5,
+      0.5
+    ]
+  },
+  "groups": [
+    {
+      "id": "large",
+      "label": "Large population (N = 250)",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "medium",
+      "label": "Medium population (N = 50)",
+      "role": "experimental",
+      "overrides": {
+        "N": 50
+      }
+    },
+    {
+      "id": "small",
+      "label": "Small population (N = 10)",
+      "role": "experimental",
+      "overrides": {
+        "N": 10
+      }
+    }
+  ],
+  "replicates": 20,
+  "generations": 200,
+  "seed": 1002,
+  "interventions": [],
+  "guide": {
+    "objective": "Measure how population size controls the speed of random genetic drift.",
+    "question": "How does the size of a population affect the rate at which allele frequencies wander and genetic variation is lost?",
+    "initial_conditions": "Two neutral alleles at equal frequency (p₀ = 0.5) in every replicate.",
+    "independent_variables": [
+      "Population size N"
+    ],
+    "dependent_variables": [
+      "Allele frequency",
+      "Expected heterozygosity",
+      "Fixation and loss of A1"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "Neutral alleles: no selection, mutation or migration."
+    ],
+    "expected": "The mean of p over replicates stays at 0.5. The variance among replicates grows as p₀q₀[1 − (1 − 1/(2N))ᵗ] and expected heterozygosity decays as H₀(1 − 1/(2N))ᵗ, so drift is faster when N is small. Every replicate eventually fixes A1 (probability 0.5) or loses it; the mean time to fixation, given fixation, is about 2.8N generations (Kimura & Ohta 1969).",
+    "observations": [
+      "Compare the spread of trajectories between groups at generation 50.",
+      "Overlay the theoretical heterozygosity curve and compare with the replicate mean.",
+      "Use Analysis ▸ Fixation to count fixations per group."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "p",
+      "H_exp"
+    ]
+  }
+}

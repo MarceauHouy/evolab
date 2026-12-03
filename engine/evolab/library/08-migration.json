@@ -1,0 +1,85 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Migration between isolated populations",
+  "description": "",
+  "library_id": "08-migration",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "demes": 5,
+    "N": 100,
+    "p0": [
+      0.5,
+      0.5
+    ],
+    "migration_model": "island",
+    "m": 0.0
+  },
+  "groups": [
+    {
+      "id": "isolated",
+      "label": "Isolated (m = 0)",
+      "role": "control",
+      "overrides": {}
+    },
+    {
+      "id": "m001",
+      "label": "m = 0.001 (Nm = 0.1)",
+      "role": "experimental",
+      "overrides": {
+        "m": 0.001
+      }
+    },
+    {
+      "id": "m01",
+      "label": "m = 0.01 (Nm = 1)",
+      "role": "experimental",
+      "overrides": {
+        "m": 0.01
+      }
+    },
+    {
+      "id": "m1",
+      "label": "m = 0.1 (Nm = 10)",
+      "role": "experimental",
+      "overrides": {
+        "m": 0.1
+      }
+    }
+  ],
+  "replicates": 10,
+  "generations": 500,
+  "seed": 1008,
+  "interventions": [],
+  "guide": {
+    "objective": "Measure how gene flow counteracts the divergence of populations by drift.",
+    "question": "How much migration is needed to prevent local populations from becoming genetically different?",
+    "initial_conditions": "Five demes of 100 individuals, all starting at p = 0.5; island model of migration.",
+    "independent_variables": [
+      "Migration rate m"
+    ],
+    "dependent_variables": [
+      "Allele frequency in each deme",
+      "G_ST",
+      "Metapopulation frequency"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "Island model: migrants are spread equally among the other demes; neutral alleles."
+    ],
+    "expected": "Without migration each deme drifts independently towards fixation of A1 or A2, so G_ST approaches 1. With migration, differentiation levels off near F_ST ≈ 1/(1 + 4Nm) (Wright 1931): about 0.71, 0.20 and 0.024 for Nm = 0.1, 1 and 10. Roughly one migrant per generation is enough to prevent fixation of different alleles in different demes.",
+    "observations": [
+      "Plot the allele frequencies of all demes for each group.",
+      "Compare the late-generation G_ST with the island-model approximation."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "p",
+      "G_ST"
+    ]
+  }
+}

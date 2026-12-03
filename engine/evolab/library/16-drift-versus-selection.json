@@ -1,0 +1,74 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Genetic drift versus natural selection",
+  "description": "",
+  "library_id": "16-drift-versus-selection",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 200,
+    "p0": [
+      0.1,
+      0.9
+    ],
+    "s": 0.01,
+    "h": 0.5
+  },
+  "groups": [
+    {
+      "id": "n20",
+      "label": "N = 20 (Ns = 0.2)",
+      "role": "control",
+      "overrides": {
+        "N": 20
+      }
+    },
+    {
+      "id": "n200",
+      "label": "N = 200 (Ns = 2)",
+      "role": "experimental",
+      "overrides": {}
+    },
+    {
+      "id": "n2000",
+      "label": "N = 2000 (Ns = 20)",
+      "role": "experimental",
+      "overrides": {
+        "N": 2000
+      }
+    }
+  ],
+  "replicates": 20,
+  "generations": 1500,
+  "seed": 1016,
+  "interventions": [],
+  "guide": {
+    "objective": "Find when random drift overrides natural selection.",
+    "question": "Does a beneficial allele always spread? How does the answer depend on population size?",
+    "initial_conditions": "A1 at 10 % with a 1 % advantage (additive).",
+    "independent_variables": [
+      "Population size N (with constant s)"
+    ],
+    "dependent_variables": [
+      "Frequency of A1",
+      "Fixation probability"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "No mutation."
+    ],
+    "expected": "When Ns ≪ 1 selection is nearly invisible and A1 behaves almost like a neutral allele (fixation probability close to p₀ = 0.1). When Ns ≫ 1 selection dominates and A1 fixes in most replicates. Kimura's diffusion approximation gives the expected fixation probability for each group (theory panel).",
+    "observations": [
+      "Use Analysis ▸ Fixation and compare observed proportions (with confidence intervals) with Kimura's values.",
+      "Increase the number of replicates and see how the intervals shrink."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "p"
+    ]
+  }
+}

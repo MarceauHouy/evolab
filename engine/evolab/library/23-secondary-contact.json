@@ -1,0 +1,66 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Isolation by a barrier and secondary contact",
+  "description": "",
+  "library_id": "23-secondary-contact",
+  "model": {
+    "id": "spatial",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "width": 30,
+    "height": 10,
+    "K": 50,
+    "R0": 2.0,
+    "m": 0.2,
+    "barrier": true,
+    "initial_pattern": "secondary_contact"
+  },
+  "groups": [
+    {
+      "id": "contact",
+      "label": "Barrier removed at generation 100",
+      "role": "control",
+      "overrides": {}
+    }
+  ],
+  "replicates": 3,
+  "generations": 300,
+  "seed": 1023,
+  "interventions": [
+    {
+      "generation": 100,
+      "parameter": "barrier",
+      "value": false,
+      "note": "Barrier removed"
+    }
+  ],
+  "guide": {
+    "objective": "Observe gene flow before and after a geographic barrier disappears.",
+    "question": "How do two populations that were isolated mix once the barrier is removed?",
+    "initial_conditions": "A1 fixed in the left half, A2 in the right half, separated by an uninhabitable column; the barrier is removed at generation 100 (scheduled intervention).",
+    "independent_variables": [
+      "Presence of the barrier (changed during the run)"
+    ],
+    "dependent_variables": [
+      "Allele frequency map",
+      "Cline",
+      "Mean heterozygosity"
+    ],
+    "assumptions": [
+      "Neutral alleles; stepping-stone dispersal; migrants entering the barrier die."
+    ],
+    "expected": "While the barrier stands, no genes cross and the two halves stay fixed for different alleles. After removal, a neutral cline forms and widens over time (its width grows roughly in proportion to σ√t), and local heterozygosity rises near the contact zone.",
+    "observations": [
+      "Compare the allele map just before and well after generation 100.",
+      "Follow mean local heterozygosity."
+    ],
+    "level": "undergraduate",
+    "suggested_plots": [
+      "cline",
+      "p_map",
+      "H_S"
+    ]
+  }
+}

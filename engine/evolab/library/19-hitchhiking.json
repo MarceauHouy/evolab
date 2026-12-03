@@ -1,0 +1,68 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Genetic hitchhiking (selective sweep)",
+  "description": "",
+  "library_id": "19-hitchhiking",
+  "model": {
+    "id": "multilocus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 500,
+    "loci": 11,
+    "r": 0.005,
+    "p0": 0.5,
+    "selected_locus": 6,
+    "selected_p0": 0.001,
+    "s": 0.2,
+    "h": 0.5
+  },
+  "groups": [
+    {
+      "id": "neutral",
+      "label": "No selection",
+      "role": "control",
+      "overrides": {
+        "s": 0.0
+      }
+    },
+    {
+      "id": "sweep",
+      "label": "Selected allele at locus 6 (s = 0.2)",
+      "role": "experimental",
+      "overrides": {}
+    }
+  ],
+  "replicates": 20,
+  "generations": 200,
+  "seed": 1019,
+  "interventions": [],
+  "guide": {
+    "objective": "Observe the effect of a spreading beneficial mutation on linked neutral variation.",
+    "question": "Does selection at one locus change genetic diversity at nearby neutral loci?",
+    "initial_conditions": "A single copy of a favoured allele at the central locus (6), on one random chromosome; neutral loci at p = 0.5; 0.5 % recombination between adjacent loci.",
+    "independent_variables": [
+      "Selection at locus 6"
+    ],
+    "dependent_variables": [
+      "Heterozygosity at each locus",
+      "Haplotype diversity",
+      "Linkage disequilibrium with the selected locus"
+    ],
+    "assumptions": [
+      "Individual-based Wright–Fisher; one selected locus, all others neutral; no mutation."
+    ],
+    "expected": "When the favoured allele fixes, neutral alleles that happened to be on its original chromosomes rise in frequency with it, so diversity is reduced most at loci closely linked to the selected locus and less with increasing recombination distance (Maynard Smith & Haigh 1974). A single new beneficial copy is lost by drift in most replicates (Kimura's fixation probability, theory panel, ≈ 0.18); in those replicates no sweep occurs.",
+    "observations": [
+      "Compare heterozygosity profiles along the chromosome between groups at the end of the run.",
+      "Separate replicates where the selected allele fixed from those where it was lost (Analysis ▸ Fixation)."
+    ],
+    "level": "advanced",
+    "suggested_plots": [
+      "H_exp",
+      "H_hap",
+      "D_sel"
+    ]
+  }
+}

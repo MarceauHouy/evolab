@@ -1,0 +1,75 @@
+{
+  "format": "evolab-protocol",
+  "format_version": 1,
+  "title": "Natural selection on a recessive advantageous allele",
+  "description": "",
+  "library_id": "04-selection-recessive",
+  "model": {
+    "id": "wf_locus",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "N": 2000,
+    "p0": [
+      0.05,
+      0.95
+    ],
+    "s": 0.05,
+    "h": 0.0
+  },
+  "groups": [
+    {
+      "id": "neutral",
+      "label": "Neutral (s = 0)",
+      "role": "control",
+      "overrides": {
+        "s": 0.0
+      }
+    },
+    {
+      "id": "recessive",
+      "label": "Recessive A1 (h = 0)",
+      "role": "experimental",
+      "overrides": {}
+    },
+    {
+      "id": "additive",
+      "label": "Additive A1 (h = 0.5)",
+      "role": "experimental",
+      "overrides": {
+        "h": 0.5
+      }
+    }
+  ],
+  "replicates": 10,
+  "generations": 600,
+  "seed": 1004,
+  "interventions": [],
+  "guide": {
+    "objective": "Contrast selection on a recessive allele with selection on an additive one.",
+    "question": "Why does an advantageous recessive allele spread so slowly at first?",
+    "initial_conditions": "A1 at 5 % in 2000 individuals; s = 0.05.",
+    "independent_variables": [
+      "Dominance coefficient h"
+    ],
+    "dependent_variables": [
+      "Frequency of A1",
+      "Genotype frequencies"
+    ],
+    "assumptions": [
+      "Wright–Fisher population: discrete generations, random mating, constant size unless stated.",
+      "One locus; the model tracks genotype counts, not individual organisms.",
+      "No mutation; A1A1 fitness 1+s."
+    ],
+    "expected": "While A1 is rare it occurs almost only in heterozygotes, which selection cannot see when h = 0, so Δp ≈ sp² is very small and the frequency changes mainly by drift. Once A1 is common, homozygotes are frequent and the increase accelerates. The additive allele (h = 0.5, Δp ≈ spq/2) rises faster at first. Compare with the deterministic curves.",
+    "observations": [
+      "Estimate the generation at which each group reaches p = 0.5.",
+      "Inspect the genotype frequencies while A1 is rare."
+    ],
+    "level": "secondary",
+    "suggested_plots": [
+      "p",
+      "geno"
+    ]
+  }
+}

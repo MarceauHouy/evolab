@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "EvoLab",
+  "version": "0.1.0",
+  "identifier": "org.evolab.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5174",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      { "title": "EvoLab", "width": 1440, "height": 900, "minWidth": 1024, "minHeight": 640, "center": true }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "appimage", "nsis", "msi", "dmg", "app"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Education",
+    "shortDescription": "Experimental evolution laboratory",
+    "longDescription": "EvoLab is an open-source laboratory for experimental evolution: population-genetic and quantitative-genetic models with replicated, reproducible experiments, theory overlays and statistical analysis. Runs fully offline.",
+    "copyright": "© EvoLab contributors, MIT licence",
+    "licenseFile": "../../LICENSE"
+  }
+}
