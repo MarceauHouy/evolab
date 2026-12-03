@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "evolab"
 version = "0.1.0"
 description = "Scientific engine of EvoLab, an open-source experimental evolution laboratory"
-readme = "../README.md"
 license = "MIT"
 requires-python = ">=3.11"
 # Pinned ranges match the Pyodide distribution bundled in the desktop app (Pyodide 314.0.8).
